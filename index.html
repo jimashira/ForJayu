@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Jayu's Little World</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f8f5f2;
+      text-align: center;
+      color: #333;
+    }
+
+    .screen {
+      display: none;
+      padding: 20px;
+    }
+
+    .active {
+      display: block;
+    }
+
+    button {
+      background: #ffd6e0;
+      border: none;
+      padding: 12px 24px;
+      margin-top: 20px;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ffb6c1;
+    }
+
+    h1, h2 {
+      margin-bottom: 15px;
+    }
+
+    /* Museum scroll */
+    .museum-container {
+      display: flex;
+      overflow-x: auto;
+      gap: 20px;
+      padding: 20px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .museum-container img {
+      width: 300px;
+      height: auto;
+      border: 8px solid #fff;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      border-radius: 10px;
+      scroll-snap-align: center;
+      background: #eee;
+    }
+
+    /* Quotes/Poems */
+    .quote-box {
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 18px;
+      background: #fff7fa;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .quote-box p {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen 1: Intro -->
+  <div id="intro" class="screen active">
+    <h1>Are you ready Jayu? 💖</h1>
+    <p>Come and enter the little world</p>
+    <button onclick="showScreen('museum')">Enter</button>
+  </div>
+
+  <!-- Screen 2: Museum -->
+  <div id="museum" class="screen">
+    <h2>Jayu's Little Museum</h2>
+    <div class="museum-container">
+      <img src="https://pbs.twimg.com/media/Gz7BEICboAApVeo?format=jpg&name=large" alt="Jayu">
+      <img src="https://pbs.twimg.com/media/Gz7BEH_bgAA3b5b?format=jpg&name=large" alt="Jayu">
+      <img src="https://pbs.twimg.com/media/GxP7XtFaIAUAd0Z?format=jpg&name=large" alt="Jayu">
+      <img src="https://pbs.twimg.com/media/GtfrIFXbEAAOUba?format=jpg&name=large" alt="Jayu">
+      <img src="https://pbs.twimg.com/media/GtfrIFaacAA62hk?format=jpg&name=large" alt="Jayu">
+      <img src="https://pbs.twimg.com/media/GqBujEXacAEth73?format=jpg&name=large" alt="Jayu">
+      <img src="https://pbs.twimg.com/media/Goz4hTbbYAAq_EL?format=jpg&name=medium" alt="Jayu">
+      <img src="https://pbs.twimg.com/media/Goz4hThaoAA_GLE?format=jpg&name=large" alt="Jayu">
+      <img src="https://pbs.twimg.com/media/GoOvJCfbwAAoVC9?format=jpg&name=large" alt="Jayu">
+      <img src="https://pbs.twimg.com/media/GoOvJCcaMAEgiva?format=jpg&name=large" alt="Jayu">
+    </div>
+    <button onclick="showScreen('quotes')">A poem and little reminder for Jayu</button>
+  </div>
+
+  <!-- Screen 3: Quotes & Poems -->
+  <div id="quotes" class="screen">
+    <h2>A Poem and Little Reminder for Jayu ✨</h2>
+    <div class="quote-box" id="quoteBox">
+      <!-- Dynamic content goes here -->
+    </div>
+    <button onclick="nextContent()">Next</button>
+  </div>
+
+  <script>
+    const contents = [
+      { type: "quote", text: "Your kindness is your greatest strength, Jayu — never let the world make you think otherwise." },
+      { type: "poem", text: `The world is lucky, more than it knows,<br>To hold a soul as gentle as a rose.<br>Your kindness flows, steady and true,<br>A rare kind of light, found only in you.` },
+      { type: "quote", text: "Even the darkest night can’t hide the light you carry within you." },
+      { type: "poem", text: `I can’t imagine a life without you,<br>The skies would fade, lose their blue.<br>The days would pass, but not the same,<br>Without your light to call my name.` },
+      { type: "quote", text: "The world may not always deserve someone as pure as you, but it surely needs you." },
+      { type: "poem", text: `A simple picture, a fleeting glance,<br>Turns an ordinary day into chance—<br>Chance to feel joy, to breathe, to see,<br>How special the world becomes with thee.` },
+      { type: "quote", text: "Your smile has the quiet power to heal hearts without even trying." },
+      { type: "poem", text: `Jayu, you shine where shadows fall,<br>Proof that love still lives through it all.<br>The world is lucky, and so am I—<br>For stars like you were made for the sky.` },
+      // 👉 you can keep adding until 20 pairs
+    ];
+
+    let currentIndex = 0;
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (id === 'quotes') {
+        currentIndex = 0;
+        renderContent();
+      }
+    }
+
+    function renderContent() {
+      const box = document.getElementById('quoteBox');
+      const item = contents[currentIndex];
+      if (!item) {
+        box.innerHTML = "<p>That’s all for now, Jayu 💖</p>";
+        return;
+      }
+      box.innerHTML = `<p><strong>${item.type === "quote" ? "💭 Quote:" : "📝 Poem:"}</strong></p><p>${item.text}</p>`;
+    }
+
+    function nextContent() {
+      currentIndex++;
+      renderContent();
+    }
+  </script>
+</body>
+</html>
